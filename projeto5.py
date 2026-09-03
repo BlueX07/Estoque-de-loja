@@ -1,7 +1,8 @@
 def estoque():
     estoque = 100
-
-    while True:
+    opcao = -1
+    
+    while opcao != 0:
         print("1 - Entrada de produto")
         print("2 - Saída de produto")
         print("3 - Consulta estoque")
@@ -9,17 +10,13 @@ def estoque():
 
         opcao = int(input("Escolha um opção: "))
 
-        if opcao == 0:
-            break
-
-        elif opcao == 1:
+        if opcao == 1:
             quantidade = int(input("Digite a quantidade que entrou: "))
             estoque += quantidade
             print("Entrada realizada.")
 
         elif opcao == 2:
             quantidade = int(input("Digite a quantidade que saiu: "))
-
             if quantidade <= estoque:
                 estoque -= quantidade
                 print("Saída realizada.")
@@ -29,9 +26,9 @@ def estoque():
         elif opcao == 3:
             print("Estoque atual: ", estoque)
         
-        else:
+        elif opcao != 0:
             print("Opção inválida.")
 
     print("Sistema encerrado.")
 
-estoque()                             
+estoque()
